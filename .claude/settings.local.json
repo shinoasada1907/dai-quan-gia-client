@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(mkdir -p src/components/layout)",
+      "Bash(git mv *)",
+      "Bash(git rm *)"
     ]
   }
 }
