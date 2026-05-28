@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import TransactionModal from "./TransactionModal";
+import SectionModal from "@/components/common/SectionModal";
 import IncomeForm from "./forms/IncomeForm";
 import ExpenseForm from "./forms/ExpenseForm";
 import TransferForm from "./forms/TransferForm";
@@ -169,7 +169,7 @@ export default function ActionButtons() {
       </div>
 
       {/* Modals */}
-      <TransactionModal
+      <SectionModal
         isOpen={openModal === "income"}
         onClose={() => setOpenModal(null)}
         title="Thêm thu nhập"
@@ -178,9 +178,9 @@ export default function ActionButtons() {
           onSubmit={handleSubmit}
           onCancel={() => setOpenModal(null)}
         />
-      </TransactionModal>
+      </SectionModal>
 
-      <TransactionModal
+      <SectionModal
         isOpen={openModal === "expense"}
         onClose={() => setOpenModal(null)}
         title="Thêm chi tiêu"
@@ -189,9 +189,9 @@ export default function ActionButtons() {
           onSubmit={handleSubmit}
           onCancel={() => setOpenModal(null)}
         />
-      </TransactionModal>
+      </SectionModal>
 
-      <TransactionModal
+      <SectionModal
         isOpen={openModal === "transfer"}
         onClose={() => setOpenModal(null)}
         title="Chuyển tiền"
@@ -200,9 +200,9 @@ export default function ActionButtons() {
           onSubmit={handleSubmit}
           onCancel={() => setOpenModal(null)}
         />
-      </TransactionModal>
+      </SectionModal>
 
-      <TransactionModal
+      <SectionModal
         isOpen={openModal === "deposit-piggy"}
         onClose={() => setOpenModal(null)}
         title="Bỏ heo đất"
@@ -212,9 +212,9 @@ export default function ActionButtons() {
           onSubmit={handleSubmit}
           onCancel={() => setOpenModal(null)}
         />
-      </TransactionModal>
+      </SectionModal>
 
-      <TransactionModal
+      <SectionModal
         isOpen={openModal === "withdraw-piggy"}
         onClose={() => setOpenModal(null)}
         title="Đập heo đất"
@@ -224,7 +224,7 @@ export default function ActionButtons() {
           onSubmit={handleSubmit}
           onCancel={() => setOpenModal(null)}
         />
-      </TransactionModal>
+      </SectionModal>
     </>
   );
 }

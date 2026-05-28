@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import FundsList, { Fund } from "./FundsList";
-import FundModal from "./FundModal";
+import SectionModal from "@/components/common/SectionModal";
 import CreateFundForm, { FundFormData } from "./CreateFundForm";
 import FundTransactionForm, {
   FundTransactionData,
 } from "./FundTransactionForm";
-import ConfirmDialog from "./ConfirmDialog";
+import ConfirmDialog from "@/components/common/ConfirmDialog";
 
 export default function FundsContainer() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -307,13 +307,14 @@ export default function FundsContainer() {
       />
 
       {/* Create/Edit Fund Modal */}
-      <FundModal
+      <SectionModal
         isOpen={isCreateModalOpen}
         onClose={() => {
           setIsCreateModalOpen(false);
           setEditingFund(null);
         }}
         title={editingFund ? "Chỉnh sửa quỹ" : "Tạo quỹ mới"}
+        className="max-w-2xl mx-4"
       >
         <CreateFundForm
           fund={editingFund || undefined}
@@ -323,11 +324,11 @@ export default function FundsContainer() {
             setEditingFund(null);
           }}
         />
-      </FundModal>
+      </SectionModal>
 
       {/* Transaction Modal */}
       {selectedFund && (
-        <FundModal
+        <SectionModal
           isOpen={isTransactionModalOpen}
           onClose={() => {
             setIsTransactionModalOpen(false);
@@ -338,6 +339,7 @@ export default function FundsContainer() {
               ? `Nạp tiền vào ${selectedFund.name}`
               : `Rút tiền từ ${selectedFund.name}`
           }
+          className="max-w-2xl mx-4"
         >
           <FundTransactionForm
             fund={selectedFund}
@@ -348,7 +350,7 @@ export default function FundsContainer() {
               setSelectedFund(null);
             }}
           />
-        </FundModal>
+        </SectionModal>
       )}
 
       {/* Delete Confirmation Dialog */}

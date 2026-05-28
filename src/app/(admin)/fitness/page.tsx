@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import MetricCard from "@/components/common/MetricCard";
 import FitnessDashboardCharts from "./_components/FitnessDashboardCharts";
 
 export const metadata: Metadata = {
@@ -35,18 +36,7 @@ export default function FitnessDashboardPage() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {metrics.map((metric) => (
-          <Link
-            key={metric.label}
-            href={metric.href}
-            className="rounded-lg border border-gray-200 bg-white p-5 transition hover:border-brand-200 hover:shadow-sm dark:border-gray-800 dark:bg-white/[0.03] dark:hover:border-brand-500/40"
-          >
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              {metric.label}
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-gray-800 dark:text-white">
-              {metric.value}
-            </p>
-          </Link>
+          <MetricCard key={metric.label} {...metric} />
         ))}
       </div>
 

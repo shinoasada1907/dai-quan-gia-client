@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import BudgetList, { Budget } from "./BudgetList";
-import BudgetModal from "./BudgetModal";
+import SectionModal from "@/components/common/SectionModal";
 import CreateBudgetForm, { BudgetFormData } from "./CreateBudgetForm";
 import EditBudgetForm from "./EditBudgetForm";
-import ConfirmDialog from "./ConfirmDialog";
+import ConfirmDialog from "@/components/common/ConfirmDialog";
 
 export default function BudgetContainer() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -181,7 +181,7 @@ export default function BudgetContainer() {
       />
 
       {/* Create Budget Modal */}
-      <BudgetModal
+      <SectionModal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         title="Tạo ngân sách mới"
@@ -190,11 +190,11 @@ export default function BudgetContainer() {
           onSubmit={handleCreateBudget}
           onCancel={() => setIsCreateModalOpen(false)}
         />
-      </BudgetModal>
+      </SectionModal>
 
       {/* Edit Budget Modal */}
       {editingBudget && (
-        <BudgetModal
+        <SectionModal
           isOpen={isEditModalOpen}
           onClose={() => {
             setIsEditModalOpen(false);
@@ -210,7 +210,7 @@ export default function BudgetContainer() {
               setEditingBudget(null);
             }}
           />
-        </BudgetModal>
+        </SectionModal>
       )}
 
       {/* Delete Confirm Dialog */}

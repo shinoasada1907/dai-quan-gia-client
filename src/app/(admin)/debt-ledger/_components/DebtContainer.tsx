@@ -5,7 +5,7 @@ import DebtList, { Debt } from "./DebtList";
 import ContactList, { Contact } from "./ContactList";
 import ContactForm, { ContactFormData } from "./ContactForm";
 import CreateDebtForm, { DebtFormData } from "./CreateDebtForm";
-import DebtModal from "./DebtModal";
+import SectionModal from "@/components/common/SectionModal";
 
 export default function DebtContainer() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -289,7 +289,7 @@ export default function DebtContainer() {
       />
 
       {/* Contact Management Modal */}
-      <DebtModal
+      <SectionModal
         isOpen={isContactModalOpen}
         onClose={() => {
           setIsContactModalOpen(false);
@@ -322,10 +322,10 @@ export default function DebtContainer() {
             onCancel={() => setEditingContact(null)}
           />
         )}
-      </DebtModal>
+      </SectionModal>
 
       {/* Create Debt Modal */}
-      <DebtModal
+      <SectionModal
         isOpen={isCreateDebtModalOpen}
         onClose={() => setIsCreateDebtModalOpen(false)}
         title="Tạo giao dịch mới"
@@ -335,7 +335,7 @@ export default function DebtContainer() {
           onSubmit={handleCreateDebt}
           onCancel={() => setIsCreateDebtModalOpen(false)}
         />
-      </DebtModal>
+      </SectionModal>
     </div>
   );
 }

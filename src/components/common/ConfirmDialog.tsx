@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+export type ConfirmDialogTone = "danger" | "warning" | "info";
+
 interface ConfirmDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -10,8 +12,29 @@ interface ConfirmDialogProps {
   message: string;
   confirmText?: string;
   cancelText?: string;
-  type?: "danger" | "warning" | "info";
+  type?: ConfirmDialogTone;
 }
+
+const colors: Record<
+  ConfirmDialogTone,
+  { icon: string; iconBg: string; button: string }
+> = {
+  danger: {
+    icon: "text-red-600 dark:text-red-400",
+    iconBg: "bg-red-100 dark:bg-red-900/30",
+    button: "bg-red-600 hover:bg-red-700",
+  },
+  warning: {
+    icon: "text-orange-600 dark:text-orange-400",
+    iconBg: "bg-orange-100 dark:bg-orange-900/30",
+    button: "bg-orange-600 hover:bg-orange-700",
+  },
+  info: {
+    icon: "text-blue-600 dark:text-blue-400",
+    iconBg: "bg-blue-100 dark:bg-blue-900/30",
+    button: "bg-blue-600 hover:bg-blue-700",
+  },
+};
 
 export default function ConfirmDialog({
   isOpen,
@@ -41,35 +64,15 @@ export default function ConfirmDialog({
 
   if (!isOpen) return null;
 
-  const colors = {
-    danger: {
-      icon: "text-red-600 dark:text-red-400",
-      iconBg: "bg-red-100 dark:bg-red-900/30",
-      button: "bg-red-600 hover:bg-red-700",
-    },
-    warning: {
-      icon: "text-orange-600 dark:text-orange-400",
-      iconBg: "bg-orange-100 dark:bg-orange-900/30",
-      button: "bg-orange-600 hover:bg-orange-700",
-    },
-    info: {
-      icon: "text-blue-600 dark:text-blue-400",
-      iconBg: "bg-blue-100 dark:bg-blue-900/30",
-      button: "bg-blue-600 hover:bg-blue-700",
-    },
-  };
-
   const colorScheme = colors[type];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      {/* Dialog */}
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-gray-800 dark:bg-gray-900">
         <div className="mb-4 flex items-start gap-4">
           <div

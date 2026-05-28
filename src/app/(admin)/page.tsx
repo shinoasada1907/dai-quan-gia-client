@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MetricCard, { type MetricTone } from "@/components/common/MetricCard";
 import OverviewCharts from "./_components/OverviewCharts";
 
 export const metadata: Metadata = {
@@ -7,27 +8,33 @@ export const metadata: Metadata = {
   description: "Tổng quan tài chính, fitness và phương tiện cá nhân",
 };
 
-const summaryCards = [
+const summaryCards: {
+  label: string;
+  value: string;
+  description: string;
+  href: string;
+  tone: MetricTone;
+}[] = [
   {
-    title: "Tài chính",
+    label: "Tài chính",
     value: "24.500.000 đ",
     description: "Số dư khả dụng trên các ví",
     href: "/wallet",
-    tone: "text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-500/10",
+    tone: "emerald",
   },
   {
-    title: "Fitness",
+    label: "Fitness",
     value: "5 buổi",
     description: "Hoạt động trong tuần này",
     href: "/fitness/body-metrics",
-    tone: "text-blue-700 bg-blue-50 dark:text-blue-300 dark:bg-blue-500/10",
+    tone: "blue",
   },
   {
-    title: "Phương tiện",
+    label: "Phương tiện",
     value: "2 xe",
     description: "Đang được theo dõi",
     href: "/vehicles",
-    tone: "text-violet-700 bg-violet-50 dark:text-violet-300 dark:bg-violet-500/10",
+    tone: "violet",
   },
 ];
 
@@ -70,23 +77,7 @@ export default function OverviewPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         {summaryCards.map((card) => (
-          <Link
-            key={card.title}
-            href={card.href}
-            className="rounded-lg border border-gray-200 bg-white p-5 transition hover:border-brand-200 hover:shadow-sm dark:border-gray-800 dark:bg-white/[0.03] dark:hover:border-brand-500/40"
-          >
-            <span
-              className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${card.tone}`}
-            >
-              {card.title}
-            </span>
-            <p className="mt-4 text-2xl font-semibold text-gray-800 dark:text-white">
-              {card.value}
-            </p>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              {card.description}
-            </p>
-          </Link>
+          <MetricCard key={card.label} {...card} />
         ))}
       </div>
 
